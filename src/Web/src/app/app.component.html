@@ -1,0 +1,27 @@
+<div class="app-container">
+    <nav class="glass-card nav-bar" *ngIf="authService.isAuthenticated()">
+        <div class="logo">
+            <span class="logo-icon">💎</span>
+            <span class="logo-text">RetailPricing</span>
+        </div>
+        <div class="nav-links">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Pricing List</a>
+            <a routerLink="/upload" routerLinkActive="active">Upload Feed</a>
+        </div>
+        <div class="user-profile">
+            <div class="user-info">
+                <span class="user-name">{{authService.user()?.fullName}}</span>
+                <span class="admin-badge">{{authService.user()?.role}}</span>
+            </div>
+            <button class="logout-btn" (click)="onLogout()" title="Logout">🚪</button>
+        </div>
+    </nav>
+
+    <main class="content-area">
+        <router-outlet></router-outlet>
+    </main>
+
+    <footer class="glass-card footer" *ngIf="authService.isAuthenticated()">
+        <p>&copy; 2026 Retail Pricing Solutions. Optimized for 3000+ Stores.</p>
+    </footer>
+</div>

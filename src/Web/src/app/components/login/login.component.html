@@ -1,0 +1,35 @@
+<div class="login-page">
+    <div class="glass-card login-card">
+        <div class="logo">
+            <span class="logo-icon">💎</span>
+            <h1>Pricing Hub</h1>
+        </div>
+
+        <p class="subtitle">Enter your credentials to manage the retail network.</p>
+
+        <form (submit)="onLogin(); $event.preventDefault()">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="admin@retailpricing.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <div *ngIf="errorMessage()" class="error-box">
+                {{errorMessage()}}
+            </div>
+
+            <button type="submit" class="btn-primary login-btn" [disabled]="isLoading()">
+                {{ isLoading() ? 'Securing Connection...' : 'Sign In' }}
+            </button>
+        </form>
+
+        <div class="footer-links">
+            <a href="javascript:void(0)">Forgot password?</a>
+            <span>Need access? <a href="javascript:void(0)">Request account</a></span>
+        </div>
+    </div>
+</div>

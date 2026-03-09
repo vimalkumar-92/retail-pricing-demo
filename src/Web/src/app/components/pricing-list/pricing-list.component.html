@@ -1,0 +1,70 @@
+<div class="list-wrap">
+    <div class="header-actions">
+        <h1>Pricing Repository</h1>
+        <div class="search-bar glass-card">
+            <div class="search-row">
+                <input type="text" [(ngModel)]="storeId" placeholder="Store ID" (keyup.enter)="onSearch()">
+                <input type="text" [(ngModel)]="sku" placeholder="SKU" (keyup.enter)="onSearch()">
+                <input type="text" [(ngModel)]="productNameFilter" placeholder="Product Name"
+                    (keyup.enter)="onSearch()">
+            </div>
+            <div class="search-row">
+                <input type="number" [(ngModel)]="minPriceFilter" placeholder="Min Price" (keyup.enter)="onSearch()">
+                <input type="number" [(ngModel)]="maxPriceFilter" placeholder="Max Price" (keyup.enter)="onSearch()">
+                <button class="btn-primary" (click)="onSearch()">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container glass-card">
+        <div *ngIf="pricingService.isLoading()" class="loader">Loading results...</div>
+
+        <table *ngIf="!pricingService.isLoading()">
+            <thead>
+                <tr>
+                    <th>Store ID</th>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of paginatedPrices()">
+                    <td>
+                        <span class="badge">{{item.storeId}}</span>
+                    </td>
+                    <td><code>{{item.sku}}</code></td>
+                    <td>{{item.productName}}</td>
+                    <td>
+                        <div *ngIf="editingId() !== item.id" class="price-val">${{item.price | number:'1.2-2'}}</div>
+                        <input *ngIf="editingId() === item.id" type="number" [(ngModel)]="editPrice" class="edit-input">
+                    </td>
+                    <td>{{item.updatedAt || item.date | date:'short'}}</td>
+                    <td>
+                        <div *ngIf="editingId() !== item.id" class="action-buttons">
+                            <button class="btn-icon" (click)="startEdit(item)" title="Edit">✏️</button>
+                        </div>
+                        <div *ngIf="editingId() === item.id" class="edit-actions">
+                            <button class="btn-icon save" (click)="saveEdit(item)">✅</button>
+                            <button class="btn-icon cancel" (click)="cancelEdit()">❌</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Pagination Controls -->
+        <div class="pagination" *ngIf="!pricingService.isLoading() && pricingService.totalCount() > 0">
+            <button class="btn-primary" (click)="prevPage()" [disabled]="currentPage() === 1">Prev</button>
+            <span class="page-info">Page {{currentPage()}} of {{totalPages()}} (Total:
+                {{pricingService.totalCount()}} records)</span>
+            <button class="btn-primary" (click)="nextPage()" [disabled]="currentPage() === totalPages()">Next</button>
+        </div>
+
+        <div *ngIf="!pricingService.isLoading() && pricingService.prices().length === 0" class="empty-state">
+            No pricing records found. Try adjusting your search or upload a new feed.
+        </div>
+    </div>
+</div>
